@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>中国近代史思维导图 - HTML5标准版</title>
+    <style>
+        :root {
+            --primary-red: #dc2626;
+            --primary-blue: #2563eb;
+            --primary-green: #059669;
+            --primary-purple: #7e22ce;
+            --primary-orange: #ea580c;
+            --primary-pink: #be185d;
+            --primary-cyan: #0891b2;
+            --primary-brown: #7c2d12;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(90deg, #1f2937 0%, #374151 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        article.period {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 6px solid var(--primary-color, #4b5563);
+        }
+
+        article.period:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        article.period:nth-child(1) { --primary-color: var(--primary-red); }
+        article.period:nth-child(2) { --primary-color: var(--primary-red); }
+        article.period:nth-child(3) { --primary-color: var(--primary-green); }
+        article.period:nth-child(4) { --primary-color: var(--primary-brown); }
+        article.period:nth-child(5) { --primary-color: var(--primary-purple); }
+        article.period:nth-child(6) { --primary-color: var(--primary-pink); }
+        article.period:nth-child(7) { --primary-color: var(--primary-orange); }
+        article.period:nth-child(8) { --primary-color: var(--primary-cyan); }
+        article.period:nth-child(9) { --primary-color: var(--primary-orange); }
+        article.period:nth-child(10) { --primary-color: var(--primary-red); }
+        article.period:nth-child(11) { --primary-color: var(--primary-green); }
+
+        article.period h2 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        article.period h2::before {
+            content: "📌";
+            font-size: 1.2rem;
+        }
+
+        .events {
+            list-style: none;
+        }
+
+        .events li {
+            padding: 8px 0;
+            font-size: 0.9rem;
+            color: #374151;
+            border-bottom: 1px dashed #e5e7eb;
+            line-height: 1.5;
+        }
+
+        .events li:last-child {
+            border-bottom: none;
+        }
+
+        .events li::before {
+            content: "▸";
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .key-event {
+            background: #fef3c7;
+            padding: 8px;
+            border-radius: 6px;
+            margin: 8px 0;
+            border-left: 4px solid #f59e0b;
+            font-weight: 500;
+        }
+
+        footer {
+            background: #1f2937;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.85rem;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .timeline {
+                grid-template-columns: 1fr;
+            }
+            
+            article.period {
+                padding: 15px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            
+            header, footer {
+                background: white !important;
+                color: black !important;
+            }
+            
+            article.period {
+                page-break-inside: avoid;
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+            }
+        }
+
+        article.period:focus-within {
+            outline: 2px solid #3b82f6;
+            outline-offset: 2px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 中国近代史重要节点梳理</h1>
+        <p>1840年 - 1949年10月1日 | 11个关键时期 · 完整事件脉络</p>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="timeline">
+                <!-- 1. 鸦片战争 -->
+                <article class="period" tabindex="0">
+                    <h2>🇬🇧 鸦片战争（1840-1842）</h2>
+                    <ul class="events">
+                        <li><strong>1839年6月</strong>：林则徐虎门销烟</li>
+                        <li><strong>1840年6月</strong>：英军封锁珠江口，战争爆发</li>
+                        <li><strong>1842年8月</strong>：签订《南京条约》</li>
+                        <li class="key-event">割让香港岛，开放广州、厦门、福州、宁波、上海五口通商</li>
+                        <li class="key-event">中国开始沦为半殖民地半封建社会</li>
+                    </ul>
+                </article>
+
+                <!-- 2. 第二次鸦片战争 -->
+                <article class="period" tabindex="0">
+                    <h2>🔥 第二次鸦片战争（1856-1860）</h2>
+                    <ul class="events">
+                        <li><strong>1856年</strong>：英法联军在美俄支持下发动侵华战争</li>
+                        <li><strong>1860年10月</strong>：英法联军火烧圆明园</li>
+                        <li><strong>1858年</strong>：签订《天津条约》</li>
+                        <li><strong>1860年</strong>：签订《北京条约》，割让九龙司</li>
+                        <li class="key-event">俄国趁火打劫，侵占中国北方150多万平方公里领土</li>
+                    </ul>
+                </article>
+
+                <!-- 3. 洋务运动 -->
+                <article class="period" tabindex="0">
+                    <h2>⚙️ 洋务运动（1861-1895）</h2>
+                    <ul class="events">
+                        <li><strong>指导思想</strong>：自强求富，"中学为体，西学为用"</li>
+                        <li><strong>中央代表</strong>：恭亲王奕䜣</li>
+                        <li><strong>地方代表</strong>：曾国藩、李鸿章、左宗棠、张之洞</li>
+                        <li><strong>军事工业</strong>：安庆内军械所、江南制造总局、福州船政局</li>
+                        <li><strong>民用工业</strong>：轮船招商局、开平煤矿、汉阳铁厂</li>
+                        <li class="key-event">失败标志：1895年甲午战争惨败，北洋水师全军覆没</li>
+                    </ul>
+                </article>
+
+                <!-- 4. 甲午中日战争 -->
+                <article class="period" tabindex="0">
+                    <h2>🇯🇵 甲午中日战争（1894-1895）</h2>
+                    <ul class="events">
+                        <li><strong>1894年7月</strong>：丰岛海战爆发，战争开始</li>
+                        <li><strong>黄海海战</strong>：邓世昌壮烈殉国</li>
+                        <li><strong>威海卫战役</strong>：北洋舰队全军覆没，洋务运动破产</li>
+                        <li><strong>1895年4月</strong>：签订《马关条约》</li>
+                        <li class="key-event">割让辽东半岛、台湾、澎湖列岛，赔款2亿两白银</li>
+                        <li class="key-event">允许日本在通商口岸开设工厂</li>
+                        <li class="key-event">中国半殖民地化程度大大加深</li>
+                    </ul>
+                </article>
+
+                <!-- 5. 戊戌变法 -->
+                <article class="period" tabindex="0">
+                    <h2>📝 戊戌变法（1898）</h2>
+                    <ul class="events">
+                        <li><strong>序幕</strong>：1895年康有为、梁启超"公车上书"</li>
+                        <li><strong>开始</strong>：1898年6月11日，光绪帝颁布《明定国是》诏书</li>
+                        <li><strong>代表人物</strong>：康有为、梁启超、谭嗣同、严复</li>
+                        <li><strong>改革内容</strong>：政治、经济、军事、文化教育全方位改革</li>
+                        <li><strong>创办</strong>：京师大学堂（北京大学前身）</li>
+                        <li class="key-event">失败：1898年9月21日，慈禧太后发动戊戌政变</li>
+                        <li class="key-event">谭嗣同等"戊戌六君子"就义，变法仅持续103天</li>
+                    </ul>
+                </article>
+
+                <!-- 6. 八国联军侵华 -->
+                <article class="period" tabindex="0">
+                    <h2>🏴‍☠️ 八国联军侵华（1900-1901）</h2>
+                    <ul class="events">
+                        <li><strong>背景</strong>：义和团运动"扶清灭洋"</li>
+                        <li><strong>八国组成</strong>：英、美、俄、日、法、德、意、奥</li>
+                        <li><strong>1900年8月</strong>：攻占北京，烧杀抢掠</li>
+                        <li><strong>1901年9月</strong>：签订《辛丑条约》</li>
+                        <li class="key-event">赔款4.5亿两白银（本息合计9.8亿两）</li>
+                        <li class="key-event">划定东交民巷为使馆界，驻兵保护</li>
+                        <li class="key-event">严禁中国人民参加反帝活动</li>
+                        <li class="key-event">中国完全沦为半殖民地半封建社会</li>
+                    </ul>
+                </article>
+
+                <!-- 7. 辛亥革命 -->
+                <article class="period" tabindex="0">
+                    <h2>⭐ 辛亥革命（1911）</h2>
+                    <ul class="events">
+                        <li><strong>纲领</strong>：三民主义（民族、民权、民生）</li>
+                        <li><strong>革命政党</strong>：中国同盟会（1905年东京成立）</li>
+                        <li><strong>爆发</strong>：1911年10月10日武昌起义</li>
+                        <li><strong>成果</strong>：1912年1月1日中华民国成立</li>
+                        <li><strong>临时大总统</strong>：孙中山就任</li>
+                        <li class="key-event">1912年2月12日，宣统帝退位，清朝灭亡</li>
+                        <li class="key-event">结束中国两千多年封建帝制，民主共和观念深入人心</li>
+                    </ul>
+                </article>
+
+                <!-- 8. 新文化运动 -->
+                <article class="period" tabindex="0">
+                    <h2>📖 新文化运动（1915年起）</h2>
+                    <ul class="events">
+                        <li><strong>开始标志</strong>：1915年陈独秀创办《青年杂志》（后改名《新青年》）</li>
+                        <li><strong>代表人物</strong>：陈独秀、胡适、鲁迅、李大钊</li>
+                        <li><strong>口号</strong>：民主（德先生）与科学（赛先生）</li>
+                        <li><strong>主要阵地</strong>：《新青年》杂志、北京大学</li>
+                        <li><strong>内容</strong>：提倡民主科学，反对专制迷信；提倡新道德，反对旧道德；提倡新文学，反对旧文学</li>
+                        <li class="key-event">后期传播马克思主义，为五四运动奠定思想基础</li>
+                    </ul>
+                </article>
+
+                <!-- 9. 五四运动 -->
+                <article class="period highlight" tabindex="0">
+                    <h2>🎓 五四运动（1919）</h2>
+                    <ul class="events">
+                        <li><strong>导火索</strong>：巴黎和会中国外交失败（山东权益转让给日本）</li>
+                        <li><strong>爆发</strong>：1919年5月4日，北京学生游行示威</li>
+                        <li><strong>口号</strong>："外争主权，内除国贼"、"废除二十一条"</li>
+                        <li><strong>高潮</strong>：6月5日起上海工人罢工，商人罢市</li>
+                        <li class="key-event">工人阶级登上政治舞台，展现伟大力量</li>
+                        <li class="key-event">取得初步胜利：释放学生，罢免卖国贼</li>
+                        <li class="key-event">中国代表拒绝在《凡尔赛和约》签字</li>
+                        <li class="key-event">标志着新民主主义革命的开端</li>
+                    </ul>
+                </article>
+
+                <!-- 10. 中共成立 -->
+                <article class="period" tabindex="0">
+                    <h2>🔴 中国共产党成立（1921）</h2>
+                    <ul class="events">
+                        <li><strong>思想基础</strong>：马克思主义在中国广泛传播</li>
+                        <li><strong>阶级基础</strong>：工人阶级队伍壮大</li>
+                        <li><strong>中共一大</strong>：1921年7月23日召开</li>
+                        <li><strong>地点</strong>：上海法租界→嘉兴南湖游船（最后一天）</li>
+                        <li><strong>内容</strong>：通过党的纲领，选举陈独秀为中央局书记</li>
+                        <li><strong>奋斗目标</strong>：推翻资产阶级政权，实现共产主义</li>
+                        <li class="key-event">开天辟地的大事变，中国革命面貌焕然一新</li>
+                    </ul>
+                </article>
+
+                <!-- 11. 新中国成立 -->
+                <article class="period" tabindex="0">
+                    <h2>🇨🇳 中华人民共和国成立（1949.10.1）</h2>
+                    <ul class="events">
+                        <li><strong>筹备</strong>：1949年9月中国人民政治协商会议在北平召开</li>
+                        <li><strong>文件</strong>：通过《共同纲领》（起临时宪法作用）</li>
+                        <li><strong>首都国旗</strong>：定都北京，国旗为五星红旗</li>
+                        <li><strong>开国大典</strong>：1949年10月1日下午3时，天安门广场</li>
+                        <li><strong>宣告</strong>：毛泽东宣告中华人民共和国中央人民政府成立</li>
+                        <li class="key-event">结束中国一百多年来被侵略被奴役的屈辱历史</li>
+                        <li class="key-event">中国人民从此站起来了，成为国家的主人</li>
+                        <li class="key-event">中国历史进入新纪元，改变世界政治格局</li>
+                    </ul>
+                </article>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>📚 <strong>中国近代史时间轴（1840-1949）</strong> | 包含11个重要历史节点及完整事件脉络</p>
+        <p>📝 制表日期：2025年 | 数据来源：标准中学历史教材</p>
+    </footer>
+</body>
+</html>
